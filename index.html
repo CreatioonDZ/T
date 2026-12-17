@@ -113,8 +113,8 @@ main{padding-bottom:90px}
 <form method="dialog"><button class="go">حسنًا</button></form></dialog>
 <script>
 // ===== ضع هنا بيانات الصفحة الجديدة =====
-var PIXEL_ID = '0000000000000000'; // ضع رقم البكسل مكان الأصفار
-var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQgnwEKrdXTds_Z0vMe7isQSxIeD_wmRolEr4Ulbhpax2wzkUezWtvfOajGG3tMRLeog/exec'; // رابط استقبال الطلبات
+var PIXEL_ID = '1970025857709707'; // رقم البكسل
+var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyclo0LNNSnhqUe0aZvhqcCa9T5nCWIrtaERZTnyj0xKfdQLoM5pLr2fv2ucXABfZV_Sw/exec'; // رابط استقبال الطلبات
 // صور المنتج لكل لون: اكتب اسم الملف بين علامتي التنصيص بعد رفعه على قيت هاب، مثال: 'brown.webp'
 // إذا تُرك اللون فارغًا يظهر رسم القميص المؤقت بدل الصورة.
 var PHOTOS = {
@@ -131,6 +131,8 @@ var $=function(i){return document.getElementById(i)},pieces=[{c:0,s:''}],shown=0
 if(!/^0*$/.test(PIXEL_ID)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);}
 function track(n,p,id){if(window.fbq)fbq('track',n,p||{},id?{eventID:id}:{})}
 track('PageView');track('ViewContent',{content_name:'قميص رجالي',value:2900,currency:'DZD'});
+function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''}
+function fbcId(){var c=ck('_fbc');if(c)return c;var m=location.search.match(/[?&]fbclid=([^&]+)/);return m?'fb.1.'+Date.now()+'.'+m[1]:''}
 function price(q){return Math.floor(q/2)*5600+(q%2)*2900}
 function fee(){var x=D.price[$('w').value];if(!x)return null;return method()=='home'?x[0]:x[1]}
 function method(){return document.querySelector('[name=m]:checked').value}
@@ -183,7 +185,7 @@ $('f').onsubmit=async function(e){e.preventDefault();if(busy||$('hp').value)retu
  track('InitiateCheckout',{},id+'_ic');busy=true;$('go').disabled=true;say('جاري الإرسال...');
  try{await fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
  "reference commande":ref,"nom et prenom du destinataire":name,"telephone":ph,"telephone 2":ph2,"code wilaya":+w,"wilaya de livraison":D.wilayas[w-1][2],"commune de livraison":commune,"adresse de livraison":addr,
- "produit":'قميص - '+pieces.map(function(p){return C[p.c][0]+' '+p.s}).join(' + '),"poids (kg)":1,"montant du colis":total,"STOP DESK":h?'':'OUI'})});
+ "produit":'قميص - '+pieces.map(function(p){return C[p.c][0]+' '+p.s}).join(' + '),"poids (kg)":1,"montant du colis":total,"STOP DESK":h?'':'OUI',"_track":{eid:id,fbp:ck('_fbp'),fbc:fbcId(),ua:navigator.userAgent,url:location.href.split('#')[0]}})});
  track('Lead',{value:total,currency:'DZD'},id+'_ld');track('Purchase',{value:total,currency:'DZD'},id+'_pr');
  $('f').reset();pieces=[{c:0,s:''}];shown=0;view();draw();places();say('تمّ تأكيد طلبك، سنتصل بك إن شاء الله.',true);try{$('thanks').showModal()}catch(e){}
  }catch(err){say('تعذر الإرسال. تفقد الاتصال وأعد المحاولة.')}
